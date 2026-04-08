@@ -1,0 +1,29 @@
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Backend (Java/Maven) ===
+backend/target/
+backend/.mvn/
+backend/*.jar
+backend/*.war
+backend/*.log
+backend/logs/
+
+# === Frontend (Node/Vite) ===
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# === Environment & Secrets ===
+*.env
+*.env.local
