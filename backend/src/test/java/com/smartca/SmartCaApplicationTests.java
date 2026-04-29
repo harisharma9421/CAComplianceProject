@@ -10,5 +10,6 @@ class SmartCaApplicationTests {
 
     @Test
     void contextLoads() {
+        // verifies Spring context starts up successfully
     }
 }

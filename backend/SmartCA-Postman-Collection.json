@@ -1,0 +1,834 @@
+{
+  "info": {
+    "name": "SmartCA Portal API",
+    "_postman_id": "b1c1e1f4-1a1e-4b2c-bc3e-1a2b3c4d5e6f",
+    "description": "Smart CA, Tax & Compliance Automation Portal — Backend REST API collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "firmId", "value": "" },
+    { "key": "registrationId", "value": "" },
+    { "key": "clientId", "value": "" },
+    { "key": "serviceId", "value": "" },
+    { "key": "documentId", "value": "" },
+    { "key": "taskId", "value": "" },
+    { "key": "filingId", "value": "" },
+    { "key": "notificationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@smartca.com\",\n  \"password\": \"SuperAdmin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/auth/refresh", "host": ["{{baseUrl}}"], "path": ["auth", "refresh"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "List Approved Firms (for client onboarding dropdown)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/public/firms", "host": ["{{baseUrl}}"], "path": ["public", "firms"] }
+          }
+        },
+        {
+          "name": "List Services Master",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/public/services", "host": ["{{baseUrl}}"], "path": ["public", "services"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Firm Registration",
+      "item": [
+        {
+          "name": "Submit Firm Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": { "raw": "{{baseUrl}}/firm-registration", "host": ["{{baseUrl}}"], "path": ["firm-registration"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firmName\": \"Sharma & Co. Chartered Accountants\",\n  \"firmEmail\": \"contact@sharmaca.com\",\n  \"firmPhone\": \"+919812345678\",\n  \"adminFullName\": \"Rohan Sharma\",\n  \"adminEmail\": \"rohan@sharmaca.com\",\n  \"adminPassword\": \"FirmAdmin@123\",\n  \"registrationNumber\": \"ICAI-12345\",\n  \"gstNumber\": \"29ABCDE1234F1Z5\",\n  \"address\": \"221B Baker Street\",\n  \"city\": \"Mumbai\",\n  \"state\": \"Maharashtra\",\n  \"country\": \"India\",\n  \"postalCode\": \"400001\",\n  \"website\": \"https://sharmaca.com\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Super Admin",
+      "item": [
+        {
+          "name": "List Firm Registration Requests",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firm-registrations?status=PENDING&page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firm-registrations"],
+              "query": [
+                { "key": "status", "value": "PENDING" },
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Registration by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firm-registrations/{{registrationId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firm-registrations", "{{registrationId}}"]
+            }
+          }
+        },
+        {
+          "name": "Approve Firm",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firm-registrations/{{registrationId}}/approve",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firm-registrations", "{{registrationId}}", "approve"]
+            }
+          }
+        },
+        {
+          "name": "Reject Firm",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firm-registrations/{{registrationId}}/reject",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firm-registrations", "{{registrationId}}", "reject"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rejectionReason\": \"Incomplete documentation\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Firms",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firms?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firms"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Suspend Firm",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firms/{{firmId}}/suspend",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firms", "{{firmId}}", "suspend"]
+            }
+          }
+        },
+        {
+          "name": "Reactivate Firm",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/firms/{{firmId}}/reactivate",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "firms", "{{firmId}}", "reactivate"]
+            }
+          }
+        },
+        {
+          "name": "List All Clients",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/clients?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "clients"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List All Documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/documents?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "documents"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Service (Master)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "services"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"ESIC_FILING\",\n  \"name\": \"ESIC Filing\",\n  \"description\": \"Employees' State Insurance filings\",\n  \"category\": \"COMPLIANCE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Toggle Service Active",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/services/{{serviceId}}/toggle?active=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "services", "{{serviceId}}", "toggle"],
+              "query": [ { "key": "active", "value": "false" } ]
+            }
+          }
+        },
+        {
+          "name": "Super Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/super-admin/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["super-admin", "dashboard"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client Onboarding",
+      "item": [
+        {
+          "name": "Register Client (Select up to 3 firms)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "register"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Ananya Verma\",\n  \"email\": \"ananya@example.com\",\n  \"password\": \"Client@123\",\n  \"phone\": \"+919811122233\",\n  \"firmIds\": [\n    \"{{firmId}}\"\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Current Client (me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "me"]
+            }
+          }
+        },
+        {
+          "name": "Link Additional Firms (max 3 total)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/firms/link",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "firms", "link"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firmIds\": [ \"{{firmId}}\" ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Unlink Firm",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/firms/{{firmId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "firms", "{{firmId}}"]
+            }
+          }
+        },
+        {
+          "name": "Services Offered By A Specific Firm",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/firms/{{firmId}}/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "firms", "{{firmId}}", "services"]
+            }
+          }
+        },
+        {
+          "name": "Upload Document (multipart)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "documents"]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "metadata",
+                  "contentType": "application/json",
+                  "type": "text",
+                  "value": "{\n  \"tenantId\": \"{{firmId}}\",\n  \"title\": \"PAN Card\",\n  \"description\": \"KYC - PAN copy\",\n  \"serviceId\": \"{{serviceId}}\"\n}"
+                },
+                { "key": "file", "type": "file", "src": [] }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List My Documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/documents?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "documents"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List My Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/tasks?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "tasks"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List My Filings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/filings?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "filings"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Client Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/client/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["client", "dashboard"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Firm (CA Admin / CA Staff)",
+      "item": [
+        {
+          "name": "My Services",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "services"]
+            }
+          }
+        },
+        {
+          "name": "Select/Update Firm Services",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/services",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "services"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"services\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"basePrice\": 5000.00,\n      \"customNotes\": \"Quarterly retainer\",\n      \"offered\": true\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Remove Service From Firm",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/services/{{serviceId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "services", "{{serviceId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Firm Clients",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/clients?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "clients"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Client Detail",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/clients/{{clientId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "clients", "{{clientId}}"]
+            }
+          }
+        },
+        {
+          "name": "List Firm Documents",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/documents?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "documents"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Document by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/documents/{{documentId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "documents", "{{documentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Document Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/documents/{{documentId}}/status?status=APPROVED&notes=Looks good",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "documents", "{{documentId}}", "status"],
+              "query": [
+                { "key": "status", "value": "APPROVED" },
+                { "key": "notes", "value": "Looks good" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/tasks",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "tasks"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientUserId\": \"{{clientId}}\",\n  \"serviceId\": \"{{serviceId}}\",\n  \"title\": \"Prepare GSTR-1 for March\",\n  \"description\": \"Collate invoices, reconcile, and file\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2026-05-10\",\n  \"assigneeUserIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/tasks?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "tasks"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "tasks", "{{taskId}}"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\",\n  \"progressPercent\": 40\n}"
+            }
+          }
+        },
+        {
+          "name": "Assign Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/tasks/{{taskId}}/assign?userId={{clientId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "tasks", "{{taskId}}", "assign"],
+              "query": [ { "key": "userId", "value": "{{clientId}}" } ]
+            }
+          }
+        },
+        {
+          "name": "Create Filing",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/filings",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "filings"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clientUserId\": \"{{clientId}}\",\n  \"serviceId\": \"{{serviceId}}\",\n  \"filingType\": \"GSTR-3B\",\n  \"period\": \"MAR-2026\",\n  \"financialYear\": \"2025-26\",\n  \"dueDate\": \"2026-04-20\",\n  \"remarks\": \"Standard monthly filing\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Filing",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/filings/{{filingId}}/submit?acknowledgementNumber=ACK-12345678",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "filings", "{{filingId}}", "submit"],
+              "query": [ { "key": "acknowledgementNumber", "value": "ACK-12345678" } ]
+            }
+          }
+        },
+        {
+          "name": "List Filings",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/filings?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "filings"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Staff User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/staff",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "staff"]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Priya Mehta\",\n  \"email\": \"priya@sharmaca.com\",\n  \"password\": \"Staff@123\",\n  \"phone\": \"+919876543210\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Staff",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/staff?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "staff"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Firm Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/firms/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["firms", "dashboard"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "List My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications?page=0&size=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications"],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Unread Count",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/unread-count",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "unread-count"]
+            }
+          }
+        },
+        {
+          "name": "Mark Read",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/{{notificationId}}/read",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "{{notificationId}}", "read"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

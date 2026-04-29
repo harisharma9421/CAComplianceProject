@@ -1,7 +1,8 @@
 package com.smartca.enums;
 
 public enum Role {
-    ADMIN,
+    SUPER_ADMIN,
+    CA_ADMIN,
     CA_STAFF,
     CLIENT
 }

@@ -1,0 +1,61 @@
+{
+    // ──────────────────────────────────────────────────────────────────────
+    // Java language support
+    // ──────────────────────────────────────────────────────────────────────
+    // The Red Hat Java extension (vscjava.vscode-java-pack) handles Lombok
+    // natively. Keep this one enabled for this workspace.
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.configuration.updateBuildConfiguration": "interactive",
+    "java.jdt.ls.lombokSupport.enabled": true,
+    // Lombok needs these JDK internals opened on Java 17+. Applies to both
+    // the Red Hat extension's bundled JDT LS and any forked process.
+    "java.jdt.ls.vmargs": "-XX:+UseParallelGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx2G -Xms256m -Xlog:disable --add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.jvm=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.jvm=ALL-UNNAMED",
+
+    // ──────────────────────────────────────────────────────────────────────
+    // Apache NetBeans Language Server (asf.apache-netbeans-java)
+    // ──────────────────────────────────────────────────────────────────────
+    // If this extension is installed it also indexes Java sources and shows
+    // the "Can't initialize javac processor … Could not initialize class
+    // lombok.javac.Javac" error you saw — its parser doesn't open the JDK
+    // internals Lombok needs. We strongly recommend disabling this extension
+    // for this workspace (Extensions panel → Apache NetBeans Java → Disable
+    // (Workspace)) and relying on the Red Hat Java extension instead.
+    "netbeans.javac.vmoptions": "--add-opens=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.comp=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.jvm=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.main=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.processing=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED --add-opens=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED",
+    "netbeans.disableProjectSearch": true,
+
+    // ──────────────────────────────────────────────────────────────────────
+    // Keep indexers away from build output and deps — drops false positives.
+    // ──────────────────────────────────────────────────────────────────────
+    "java.import.exclusions": [
+        "**/node_modules/**",
+        "**/.metadata/**",
+        "**/archetype-resources/**",
+        "**/META-INF/maven/**",
+        "**/target/**",
+        "**/dist/**"
+    ],
+    "files.watcherExclude": {
+        "**/target/**": true,
+        "**/node_modules/**": true,
+        "**/dist/**": true,
+        "**/logs/**": true,
+        "**/storage/**": true,
+        "**/.mvn/**": true
+    },
+    "files.exclude": {
+        "**/target": true,
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/logs": true,
+        "**/storage/documents": true,
+        "**/*.tsbuildinfo": true
+    },
+    "search.exclude": {
+        "**/target": true,
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/logs": true,
+        "**/storage": true,
+        "**/package-lock.json": true
+    }
+}

@@ -4,38 +4,74 @@ import com.smartca.enums.Priority;
 import com.smartca.enums.TaskStatus;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
-@Table(name = "compliance_tasks")
-@Data
-@Builder
+@Table(
+        name = "compliance_tasks",
+        indexes = {
+                @Index(name = "idx_task_tenant", columnList = "tenant_id"),
+                @Index(name = "idx_task_client", columnList = "client_user_id"),
+                @Index(name = "idx_task_status", columnList = "status"),
+                @Index(name = "idx_task_due", columnList = "due_date")
+        }
+)
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class ComplianceTask {
+@Builder
+public class ComplianceTask extends BaseEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "task_id")
-    private UUID taskId;
+    @GeneratedValue
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "id", columnDefinition = "char(36)", updatable = false, nullable = false)
+    private UUID id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "tenant_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_task_tenant"))
+    private Tenant tenant;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "client_user_id", nullable = false,
+            foreignKey = @ForeignKey(name = "fk_task_client"))
+    private User clientUser;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "client_id", nullable = false)
-    private Client client;
+    @JoinColumn(name = "service_id", foreignKey = @ForeignKey(name = "fk_task_service"))
+    private ServiceMaster service;
 
-    @Column(name = "task_name", nullable = false)
-    private String taskName;
+    @Column(name = "title", nullable = false, length = 250)
+    private String title;
+
+    @Column(name = "description", length = 2000)
+    private String description;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 20)
+    private TaskStatus status;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "priority", nullable = false, length = 20)
+    private Priority priority;
 
     @Column(name = "due_date")
     private LocalDate dueDate;
 
-    @Enumerated(EnumType.STRING)
+    @Column(name = "progress_percent", nullable = false)
     @Builder.Default
-    private TaskStatus status = TaskStatus.PENDING;
+    private Integer progressPercent = 0;
 
-    @Enumerated(EnumType.STRING)
-    @Builder.Default
-    private Priority priority = Priority.MEDIUM;
+    @Column(name = "completion_notes", length = 1000)
+    private String completionNotes;
+
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "created_by", columnDefinition = "char(36)")
+    private UUID createdBy;
 }

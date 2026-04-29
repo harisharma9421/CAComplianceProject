@@ -1,0 +1,7 @@
+GST Registration Certificate
+GSTIN: 22ABCDE1234F1Z5
+Legal Name: Chris Client
+Trade Name: Chris Enterprises
+
+Invoice Value: Rs. 25000.00
+Total: 25,000.00

@@ -1,7 +1,7 @@
 package com.smartca.enums;
 
 public enum NotificationStatus {
-    SENT,
-    PENDING,
-    FAILED
+    UNREAD,
+    READ,
+    ARCHIVED
 }

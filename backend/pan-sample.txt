@@ -1,0 +1,8 @@
+Government of India
+Income Tax Department
+
+Name: Chris Client
+PAN: ABCDE1234F
+Date of Birth: 01-01-1990
+
+Sample PAN card for OCR testing.

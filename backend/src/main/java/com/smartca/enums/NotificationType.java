@@ -1,7 +1,14 @@
 package com.smartca.enums;
 
 public enum NotificationType {
-    EMAIL,
-    SMS,
-    IN_APP
+    REGISTRATION,
+    APPROVAL,
+    REJECTION,
+    DOCUMENT_UPLOAD,
+    TASK_ASSIGNED,
+    TASK_UPDATED,
+    DEADLINE_REMINDER,
+    FILING_SUBMITTED,
+    SERVICE_REQUEST,
+    GENERAL
 }
